@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.albertojc.com/sitemap.xml
+Sitemap: https://albertojc.com/sitemap.xml
