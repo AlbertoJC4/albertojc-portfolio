@@ -791,13 +791,13 @@
   .ctry.visited { fill: url(#p-hatch); stroke: #c5ecc7; }
   .atlas-stage .ctry.works:hover { fill: url(#g-gold); stroke: #fff; filter: brightness(1.15) saturate(1.1) drop-shadow(0 0 9px rgba(168,85,247,0.9)); }
   .atlas-stage .ctry.visited:hover { fill: url(#p-hatch); stroke: #fff; filter: brightness(1.25) drop-shadow(0 0 9px rgba(140,220,150,0.85)); }
-  .halo.works { stroke: #a855f7; }
+  .halo.works { stroke: #8a36dc; }
   .halo.visited { stroke: #4e9a5c; }
   .pin-ring { fill: rgba(8,37,64,0.85); }
-  .pin-dot.works { fill: #a855f7; }
+  .pin-dot.works { fill: #8a36dc; }
   .pin-dot.visited { fill: #5cb56d; }
   .rip-c { stroke: rgba(233,213,255,0.95); }
-  .lg-works i { background: linear-gradient(135deg,#b77bf0,#6d28b8); }
+  .lg-works i { background: linear-gradient(135deg,#9355d4,#471682); }
   .lg-visited i { background: repeating-linear-gradient(45deg,#3f7a4d 0 2px,#8fcf93 2px 3.5px); }
   .cb-status.works { border-color: rgba(168,85,247,0.75); color: #c99bff; }
   .cb-status.visited { border-color: rgba(120,200,130,0.7); color: #8fd09a; }
@@ -836,16 +836,16 @@
   .cb-text { height: auto; flex: 1; padding-top: 56px; padding-bottom: 28px; }
   .cb-map { background: radial-gradient(110% 120% at 55% 45%, #2a79a8, #1a5a86 45%, #0c3558 85%); }
   .cb-map .grat { stroke: rgba(255,255,255,0.1); }
-  .cb-map .land { fill: #b86d3f; stroke: rgba(70,32,12,0.65); }
-  .cb-map .ctry.works { fill: #8b3fd1; stroke: #eedcff; }
+  .cb-map .land { fill: #a3603a; stroke: rgba(70,32,12,0.65); }
+  .cb-map .ctry.works { fill: #682aa8; stroke: #eedcff; }
   .cb-map .ctry.visited { fill: #4a9459; stroke: #c5ecc7; }
-  .cb-map .ctry.sel.works { fill: #a855f7; stroke: #fff; }
+  .cb-map .ctry.sel.works { fill: #8a36dc; stroke: #fff; }
   .cb-map .ctry.sel.visited { fill: #5cb56d; stroke: #fff; }
   .cb-map .ctry.dim { opacity: 1; }
-  .cb-map .ctry.dim.works, .cb-map .ctry.dim.visited { fill: #c47e4c; stroke: rgba(70,32,12,0.55); filter: none; }
+  .cb-map .ctry.dim.works, .cb-map .ctry.dim.visited { fill: #ae6e45; stroke: rgba(70,32,12,0.55); filter: none; }
   .cb-mini { background: #0c3558; border-color: rgba(255,244,214,0.35); }
   .mini-dots { stroke: rgba(255,255,255,0.45); }
-  .mini-c { fill: #a855f7; }
+  .mini-c { fill: #8a36dc; }
   .cb-quote {
     position: relative; margin-top: 22px; max-width: 34em; padding: 2px 0 2px 16px; border-left: 2px solid var(--accent);
     font-family: var(--serif); font-style: italic; font-weight: 300; color: #f4f1ea;
@@ -872,7 +872,7 @@
   #atlas-svg { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .atlas-zoom { position: absolute; top: 14px; right: 14px; z-index: 4; display: flex; flex-direction: column; gap: 6px; }
   .atlas-zoom button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(8,26,48,0.82); color: #fff; font: 300 20px/1 var(--sans); cursor: pointer; touch-action: manipulation; }
-  .atlas-zoom button:hover, .atlas-zoom button:focus-visible { border-color: #b77bf0; }
+  .atlas-zoom button:hover, .atlas-zoom button:focus-visible { border-color: #9355d4; }
   .pin-lead { stroke: #fff; stroke-width: 1; fill: none; }
   .pin-hit { fill: transparent; }
   @media (max-width: 700px) {
@@ -882,6 +882,17 @@
     .filters { gap: 4px 20px; }
     .filters button { min-height: 40px; }
     #browse-all { width: 100%; min-height: 44px; }
+  }
+
+  .atlas-zoom button { border-radius: 8px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  @media (max-width: 700px) {
+    .atlas-stage { aspect-ratio: 0.9; width: auto; margin: 0 -6vw; border-left: 0; border-right: 0; }
+    .atlas-stage .atlas-rose { display: block; width: 86px; left: 10px; bottom: 10px; }
+    .atlas-stage .gl-lbl { display: block; font-size: 7.5px; }
+    .atlas-corner { display: block; }
+    .atlas-caption { display: block; right: 20px; bottom: 18px; max-width: 46%; font-size: 8px; color: #fff6df; }
+    .atlas-zoom button { width: 36px; height: 36px; }
+    .atlas-zoom { top: 34px; right: 16px; }
   }
 </style>
 </head>
@@ -2099,9 +2110,9 @@ const cByName = {};
 MAP.countries.forEach(c => { c.works = photos.some(p => p.country === c.name); cByName[c.name] = c; });
 
 function buildDefs(){
-  let h = `<linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b77bf0"/><stop offset="1" stop-color="#6d28b8"/></linearGradient>`;
+  let h = `<linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9355d4"/><stop offset="1" stop-color="#471682"/></linearGradient>`;
   h += `<pattern id="p-hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.2" height="3.2" fill="#3f7a4d"/><rect width="1.1" height="3.2" fill="#8fcf93"/></pattern>`;
-  h += `<linearGradient id="g-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d38f59"/><stop offset="1" stop-color="#94502d"/></linearGradient>`;
+  h += `<linearGradient id="g-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c07f4e"/><stop offset="1" stop-color="#7c4326"/></linearGradient>`;
   h += `<path id="dots-d" d="${MAP.dots}"/><path id="land-d" d="${MAP.land}" vector-effect="non-scaling-stroke"/><path id="grat-d" d="${MAP.grat}" vector-effect="non-scaling-stroke"/>`;
   MAP.countries.forEach(c => { h += `<path id="cp-${c.iso}" d="${c.d}" vector-effect="non-scaling-stroke"/>`; });
   $("map-defs").innerHTML = `<defs>${h}</defs>`;
@@ -2172,6 +2183,7 @@ function buildSVG(svg, atlas){
 }
 function setPinScale(svg, vb){
   const k = vb[2] / (svg.clientWidth || 1000);
+  svg.querySelectorAll(".gl-lbl").forEach(t => { if (/^(eq|tn|ts|pc)$/.test(t.dataset.k)) t.dataset.px = isNarrow() ? (vb[0] + 8 * k).toFixed(1) : "14.0"; });
   svg.querySelectorAll("[data-px]").forEach(g => g.setAttribute("transform", `translate(${g.dataset.px} ${g.dataset.py}) scale(${k})`));
   svg.classList.toggle("zoomed", vb[2] < (svg.clientWidth < 600 ? 170 : 430));
 }
@@ -2179,7 +2191,7 @@ function setVB(svg, vb){
   svg._vb = vb;
   svg.setAttribute("viewBox", vb.map(v => +v.toFixed(2)).join(" "));
   setPinScale(svg, vb);
-  if (svg.id === "atlas-svg") svg.style.touchAction = vb[2] < MAP.W - 1 ? "none" : "pan-y";
+  if (svg.id === "atlas-svg") svg.style.touchAction = vb[2] < (isNarrow() ? MAP.W * 0.64 : MAP.W - 1) ? "none" : "pan-y";
 }
 function animateVB(svg, to, ms){
   const from = (svg._vb || [0, 0, MAP.W, MAP.H]).slice();
@@ -2210,9 +2222,15 @@ function continentBox(cont){
   const cs = MAP.countries.filter(c => c.cont === cont);
   return [Math.min(...cs.map(c => c.box[0])), Math.min(...cs.map(c => c.box[1])), Math.max(...cs.map(c => c.box[2])), Math.max(...cs.map(c => c.box[3]))];
 }
+const isNarrow = () => window.innerWidth <= 700;
+function baseView(asp){
+  if (!isNarrow()) return fitBox([0, 0, MAP.W, MAP.H], asp, 0, 0);
+  const w = MAP.W * 0.66, h = w / asp;
+  return [500 - w / 2, (MAP.H - h) / 2, w, h];
+}
 function focusMap(animate){
   const asp = stageAspect($("atlas-stage"));
-  const vb = selContinent === "All" ? fitBox([0, 0, MAP.W, MAP.H], asp, 0, 0) : fitBox(continentBox(selContinent), asp, 0.2, 230);
+  const vb = selContinent === "All" ? baseView(asp) : fitBox(continentBox(selContinent), asp, 0.2, 230);
   animateVB($("atlas-svg"), vb, animate ? 800 : 0);
 }
 function themeCounts(){
